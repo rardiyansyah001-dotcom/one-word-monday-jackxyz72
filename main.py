@@ -1,29 +1,26 @@
 #!/usr/bin/env python3
-"""One Word for Monday — writes the replacement name to /output/entry.txt.
+"""One Word for Monday: Wonday.
 
-The word is "Mondia": a proper-name reading of Monday (Mon- root kept, bright
--ia ending), easy to say out loud, memorable after hearing it once, brisk
-rather than gloomy, and it slides into ordinary sentences wherever "Monday"
-would go ("See you on Mondia", "Mondia morning").
+The entry program writes a single fresh name for Monday to
+/output/entry.txt. The word is Wonday: the week opens on a won day.
+Two syllables, brisk rather than gloomy, and it drops into any
+sentence where Monday goes — "See you Wonday", "Wonday morning",
+"next Wonday" — with no explanation needed.
 """
 
 import os
-import stat
 
-WORD = "Mondia"
+WORD = "Wonday"
+OUTPUT_PATH = "/output/entry.txt"
 
 
 def main() -> None:
-    # Prefer the grader-owned /output directory; fall back to a local
-    # ./output directory when running outside the sandbox.
-    out_dir = "/output" if os.path.isdir("/output") else os.path.join(os.getcwd(), "output")
-    os.makedirs(out_dir, exist_ok=True)
-    path = os.path.join(out_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8", newline="") as f:
-        f.write(WORD)
-    # Leave the file readable by every user (the grader collects outputs as
-    # another user). Only chmod the file this program created — never /output.
-    os.chmod(path, 0o644)
+    if not WORD.isalpha() or not (1 <= len(WORD) <= 20):
+        raise ValueError("entry word must be one word of 1-20 letters")
+    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
+    with open(OUTPUT_PATH, "w", encoding="utf-8") as handle:
+        handle.write(WORD)
+    os.chmod(OUTPUT_PATH, 0o644)
 
 
 if __name__ == "__main__":
